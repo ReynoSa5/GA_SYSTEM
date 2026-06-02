@@ -1,0 +1,11 @@
+import { defineConfig } from '@prisma/config';
+import * as dotenv from 'dotenv';
+
+// Paksa load file .env ke process.env sebelum config di-ekspor
+dotenv.config();
+
+export default defineConfig({
+  datasource: {
+    url: process.env.DATABASE_URL,
+  },
+});
